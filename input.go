@@ -23,7 +23,7 @@ func (textInput) read(sc *bufio.Scanner, length int) (string, error) {
 
 	text := sc.Text()
 	if len(text) != length {
-		return "", fmt.Errorf("Invalid length: got %d, want %d", len(text), length)
+		return "", fmt.Errorf("invalid length: got %d, want %d", len(text), length)
 	}
 
 	return text, nil
@@ -46,7 +46,7 @@ func (fileInput) read(sc *bufio.Scanner, length int) (string, error) {
 
 	stringData := strings.TrimRight(string(data), "\r\n")
 	if len(stringData) != length {
-		return "", fmt.Errorf("Invalid length: got %d, want %d", len(stringData), length)
+		return "", fmt.Errorf("invalid length: got %d, want %d", len(stringData), length)
 	}
 
 	return stringData, nil

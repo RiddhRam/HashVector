@@ -47,7 +47,7 @@ func main() {
 		key, err = handler.read(sc, keyLength)
 	}
 
-	fmt.Println("Key: ", key)
+	fmt.Println("Key:", key)
 
 }
 
