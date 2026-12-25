@@ -41,13 +41,13 @@ func main() {
 		keyLength = 0
 	}
 
-	keyType, err := handler.read(sc, keyLength)
+	key, err := handler.read(sc, keyLength)
 	for err != nil {
 		fmt.Println(err)
-		keyType, err = handler.read(sc, keyLength)
+		key, err = handler.read(sc, keyLength)
 	}
 
-	fmt.Println("Key: ", keyType)
+	fmt.Println("Key: ", key)
 
 }
 
