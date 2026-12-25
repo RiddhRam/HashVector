@@ -23,6 +23,32 @@ func main() {
 		selection, valid = saveSelection(sc)
 	}
 
+	var handler inputHandler
+
+	switch selection {
+	case 1:
+		handler = textInput{}
+	case 2:
+		handler = fileInput{}
+	}
+
+	var keyLength int
+	var keyType string = "PBKDF2-HMAC-SHA1"
+	switch keyType {
+	case "PBKDF2-HMAC-SHA1":
+		keyLength = 64
+	default:
+		keyLength = 0
+	}
+
+	keyType, err := handler.read(sc, keyLength)
+	for err != nil {
+		fmt.Println(err)
+		keyType, err = handler.read(sc, keyLength)
+	}
+
+	fmt.Println("Key: ", keyType)
+
 }
 
 func checkValid(selection int) bool {

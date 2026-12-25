@@ -32,7 +32,7 @@ func (textInput) read(sc *bufio.Scanner, length int) (string, error) {
 type fileInput struct{}
 
 func (fileInput) read(sc *bufio.Scanner, length int) (string, error) {
-	fmt.Printf("Enter file path (1 line, %d chars): ", length)
+	fmt.Printf("Enter file path: ")
 	sc.Scan()
 
 	if err := sc.Err(); err != nil {
